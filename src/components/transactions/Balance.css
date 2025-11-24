@@ -1,0 +1,148 @@
+.balance-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.balance-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+.balance-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0) 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.balance-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  border-color: #3b82f6;
+}
+
+.balance-card:hover::before {
+  opacity: 1;
+}
+
+.balance-total {
+  border-left: 4px solid #3b82f6;
+}
+
+.balance-total:hover {
+  border-left-color: #60a5fa;
+}
+
+.balance-income {
+  border-left: 4px solid #10b981;
+}
+
+.balance-income:hover {
+  border-left-color: #34d399;
+}
+
+.balance-expense {
+  border-left: 4px solid #ef4444;
+}
+
+.balance-expense:hover {
+  border-left-color: #f87171;
+}
+
+.balance-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  background: rgba(59, 130, 246, 0.1);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.balance-total .balance-icon {
+  background: rgba(59, 130, 246, 0.1);
+  color: #60a5fa;
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.balance-income .balance-icon {
+  background: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.balance-expense .balance-icon {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.balance-info {
+  flex: 1;
+}
+
+.balance-info h3 {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.balance-amount {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  color: #e2e8f0;
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-amount.positive {
+  color: #34d399;
+}
+
+.balance-amount.negative {
+  color: #f87171;
+}
+
+@media (max-width: 768px) {
+  .balance-container {
+    grid-template-columns: 1fr;
+  }
+
+  .balance-card {
+    padding: 20px;
+  }
+
+  .balance-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+
+  .balance-amount {
+    font-size: 1.5rem;
+  }
+}
